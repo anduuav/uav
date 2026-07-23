@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07111f">
+    <meta name="description" content="Teste grilă pentru licența UAS, organizate pe categorii.">
+    <title>UAS Quiz — Pregătire pentru licență</title>
+    <link rel="stylesheet" href="/styles.css?v=2">
+    <script src="/app.js?v=2" type="module"></script>
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <header class="site-header">
+      <button class="brand" id="home-button" type="button" aria-label="Înapoi la categorii">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="img">
+            <path d="M24 4 6 15v18l18 11 18-11V15L24 4Z"></path>
+            <path d="m13 19 11 6 11-6M24 25v12"></path>
+            <circle cx="24" cy="14" r="3"></circle>
+          </svg>
+        </span>
+        <span>
+          <strong>UAS Quiz</strong>
+          <small>Pregătire licență</small>
+        </span>
+      </button>
+      <div class="header-stat" id="header-stat">412 întrebări</div>
+    </header>
+
+    <main id="app" tabindex="-1">
+      <section class="screen home-screen" id="home-screen">
+        <div class="hero">
+          <div>
+            <p class="eyebrow">Bază completă de pregătire</p>
+            <h1>Învață clar.<br><span>Zboară pregătit.</span></h1>
+            <p class="hero-copy">Alege o categorie și parcurge toate întrebările. Primești feedback imediat și un raport complet la final.</p>
+          </div>
+          <div class="hero-orbit" aria-hidden="true">
+            <div class="orbit orbit-large"></div>
+            <div class="orbit orbit-small"></div>
+            <div class="drone-dot"></div>
+            <span class="orbit-label label-one">NAV</span>
+            <span class="orbit-label label-two">MET</span>
+            <span class="orbit-label label-three">OPS</span>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Module de studiu</p>
+            <h2>Alege categoria</h2>
+          </div>
+          <button class="primary-button compact" id="start-all-button" type="button">Test complet</button>
+        </div>
+        <div class="category-grid" id="category-grid" aria-live="polite"></div>
+      </section>
+
+      <section class="screen quiz-screen is-hidden" id="quiz-screen">
+        <div class="quiz-topbar">
+          <button class="text-button" id="exit-quiz-button" type="button">
+            <span aria-hidden="true">←</span> Categorii
+          </button>
+          <div class="quiz-counter" id="quiz-counter">Întrebarea 1 din 10</div>
+        </div>
+
+        <div class="progress-track" aria-label="Progres test">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <article class="question-card">
+          <div class="question-meta">
+            <span class="category-pill" id="question-category"></span>
+            <span class="score-pill" id="live-score">0 corecte</span>
+          </div>
+          <h2 id="question-text"></h2>
+          <div class="answers" id="answers"></div>
+          <div class="feedback is-hidden" id="feedback" role="status"></div>
+          <button class="primary-button continue-button is-hidden" id="continue-button" type="button">Continuă</button>
+        </article>
+      </section>
+
+      <section class="screen results-screen is-hidden" id="results-screen">
+        <article class="result-card">
+          <div class="result-gauge" id="result-gauge">
+            <div>
+              <strong id="result-percent">0%</strong>
+              <span>scor final</span>
+            </div>
+          </div>
+          <p class="eyebrow">Test finalizat</p>
+          <h2 id="result-title">Rezultatul tău</h2>
+          <p class="result-summary" id="result-summary"></p>
+          <div class="result-stats">
+            <div><strong id="result-correct">0</strong><span>Corecte</span></div>
+            <div><strong id="result-wrong">0</strong><span>Greșite</span></div>
+            <div><strong id="result-total">0</strong><span>Total</span></div>
+          </div>
+          <div class="chapter-results is-hidden" id="chapter-results">
+            <h3>Rezultate pe capitole</h3>
+            <div class="chapter-results-list" id="chapter-results-list"></div>
+          </div>
+          <div class="result-actions">
+            <button class="primary-button" id="retry-button" type="button">Reîncearcă testul</button>
+            <button class="secondary-button" id="results-home-button" type="button">Alte categorii</button>
+          </div>
+        </article>
+
+        <section class="mistakes-section is-hidden" id="mistakes-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">De revăzut</p>
+              <h2>Întrebări greșite</h2>
+            </div>
+          </div>
+          <div class="mistakes-list" id="mistakes-list"></div>
+        </section>
+      </section>
+
+      <section class="screen loading-screen" id="loading-screen">
+        <div class="loader" aria-label="Se încarcă"></div>
+        <p>Pregătim întrebările...</p>
+      </section>
+
+      <section class="screen error-screen is-hidden" id="error-screen">
+        <h2>Nu am putut încărca întrebările</h2>
+        <p>Reîncarcă pagina sau verifică dacă fișierul de date este disponibil.</p>
+      </section>
+    </main>
+
+    <footer>
+      <span>UAS Quiz</span>
+      <span>Material de pregătire • Verifică întotdeauna reglementările actuale</span>
+    </footer>
+  </body>
+</html>
